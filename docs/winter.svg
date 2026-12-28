@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1200 370" width="1200" height="370" role="img" aria-labelledby="title description">
+  <title id="title">Flake 3.1.0 для Windows x64</title>
+  <desc id="description">Снег на рабочем столе. Рядом с домиком под северным сиянием стоит снеговик в красном шарфе.</desc>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2=".6">
+      <stop stop-color="#0b1628"/><stop offset=".45" stop-color="#142943"/><stop offset="1" stop-color="#356688"/>
+    </linearGradient>
+    <linearGradient id="aurora" x1="0" y1="0" x2=".2" y2="1">
+      <stop stop-color="#50f8d7" stop-opacity="0"/><stop offset="1" stop-color="#50f8d7" stop-opacity=".36"/>
+    </linearGradient>
+    <radialGradient id="glow"><stop stop-color="#d8fbff" stop-opacity=".6"/><stop offset="1" stop-color="#b2f6ff" stop-opacity="0"/></radialGradient>
+    <linearGradient id="snow" x2="0.5" y2="1"><stop stop-color="#f8fdff"/><stop offset="1" stop-color="#a8d7f0"/></linearGradient>
+    <linearGradient id="lamps" x2=".7" y2="1"><stop stop-color="#fffaca"/><stop offset=".95" stop-color="#ffa65b"/></linearGradient>
+    <clipPath id="frame"><rect width="1200" height="370" rx="26"/></clipPath>
+    <g id="fir">
+      <path fill="#10243b" d="M-5-5h10V7H-5z"/>
+      <path fill="#12314a" d="M0-145l25 56-10-3 23 43-14-4L50 0H-50l26-53-14 4 23-43-10 3Z"/>
+      <path fill="#719ebc" d="M0-145l25 56-23-18-27 18zm-16 56 13-9-7 18-21 17zm-9 42 17-11-8 23-25 16Z"/>
+      <path fill="#d4f1ff" d="M0-145l12 28-14-6-12 9zm-16 56 13-9-2 9-17 10zm-9 42 17-11-5 11-21 17Z"/>
+    </g>
+    <path id="ray" d="M0 0V-37M-10-28L0-18 10-28M-5-34L0-29 5-34"/>
+    <g id="flake" fill="none" stroke="currentColor" stroke-width="4.3" stroke-linecap="round" stroke-linejoin="round">
+      <use xlink:href="#ray"/><use xlink:href="#ray" transform="rotate(60)"/><use xlink:href="#ray" transform="rotate(120)"/>
+      <use xlink:href="#ray" transform="rotate(180)"/><use xlink:href="#ray" transform="rotate(240)"/><use xlink:href="#ray" transform="rotate(300)"/>
+      <path d="M0-11l9.5 5.5v11L0 11l-9.5-5.5v-11Z"/>
+    </g>
+    <g id="window">
+      <rect x="-3" y="-3" width="40" height="44" rx="3" fill="#281f2e"/><rect width="34" height="38" rx="1" fill="url(#lamps)"/>
+      <path stroke="#633631" stroke-width="3" d="M17 0v38M0 17h34"/>
+      <path d="M-5 39Q14 34 39 38v5H-5Z" fill="#cfeeff"/>
+    </g>
+    <pattern id="stars" width="185" height="124" patternUnits="userSpaceOnUse">
+      <g fill="#e0f6ff"><circle cx="7" cy="58" r="1.6"/><circle cx="73" cy="13" r="1.1"/><circle cx="170" cy="45" r="1.8"/><circle cx="106" cy="94" r="1.8"/><circle cx="36" cy="111" r="1.1"/><circle cx="115" cy="23" r=".9"/><circle cx="145" cy="76" r=".9"/></g>
+    </pattern>
+  </defs>
+  <g clip-path="url(#frame)">
+    <rect width="1200" height="370" fill="url(#sky)"/>
+    <path fill="url(#aurora)" d="M610-55H1200V65C964-78 855 116 704 85Q410 63 530 2Z"/>
+    <path fill="url(#aurora)" opacity=".58" d="M690-48H1200V98C974-46 786 203 600 90Q504 28 639-52Z"/>
+    <rect x="510" width="690" height="275" fill="url(#stars)" opacity=".7"/>
+    <circle cx="1003" cy="94" r="98" fill="url(#glow)"/><circle cx="1003" cy="94" r="45" fill="#d8f6ff"/>
+    <path fill="#35597b" d="M431 315L668 172l38 20 109-80 86 82 73-64 71 59 89-92 83 63v176H430Z"/>
+    <path fill="#93b9d1" d="M738 168l77-56 57 54-45-24-9 14-14-13-34 25 6-14zm194-1 42-37 47 39-41-17-10 9-2-12zm133 1 69-71 76 57-63-31 13 23-36-16Z"/>
+    <path fill="#244360" d="M372 345l209-104 45 4 97-66 111 75 78-36 70 30 88-66 84 19 46-33v202H370Z"/>
+    <g opacity=".8">
+      <use xlink:href="#fir" transform="translate(579 307) scale(.51)"/><use xlink:href="#fir" transform="translate(615 300) scale(.68)"/>
+      <use xlink:href="#fir" transform="translate(795 302) scale(.79)"/><use xlink:href="#fir" transform="translate(759 297) scale(.51)"/>
+      <use xlink:href="#fir" transform="translate(1020 276) scale(.66)"/><use xlink:href="#fir" transform="translate(1051 278) scale(.57)"/>
+    </g>
+    <path fill="#a2cde7" d="M264 370Q668 315 760 287T1200 253V370Z"/>
+    <g>
+      <path fill="none" stroke="#e1f4ff" stroke-width="12" stroke-linecap="round" opacity=".48" d="M941 180c-40-40 23-28-3-57s-39-21-26-42"/>
+      <path fill="#773d37" d="M930 205v-54h25v54Z"/><rect x="925" y="146" width="36" height="8" rx="3" fill="#cfedff"/>
+      <path fill="#553143" d="M832 211h164v81H832Z"/><path fill="#98604c" d="M828 220l55-61 54 61v72H828Z"/>
+      <path fill="#281e30" d="M888 155h79l53 66h-85Z"/>
+      <path fill="#b9ddf1" d="M878 154l84-1q12-1 20 10l42 48q5 11-11 11l-83-2Z"/>
+      <path fill="#f3fbff" d="M814 213l59-64q8-10 20-5l71 1q14 0 22 12l27 34-48-28h-71l55 53q3 10-11 9l-56-55-59 55q-14 1-9-12Z"/>
+      <path fill="#663d36" d="M865 291v-66q17-12 34 0v66Z"/>
+      <rect x="872" y="230" width="20" height="22" rx="4" fill="url(#lamps)"/><circle cx="893" cy="263" r="2" fill="#ffe392"/>
+      <use xlink:href="#window" transform="translate(837 237) scale(.62)"/><use xlink:href="#window" transform="translate(907 237) scale(.62)"/>
+      <use xlink:href="#window" transform="translate(952 234) scale(.93)"/>
+      <circle cx="882" cy="198" r="9" fill="#ffda91"/><path stroke="#654130" stroke-width="2" d="M882 189v18m-9-9h18"/>
+      <g fill="#ffb663"><circle cx="845" cy="214" r="3"/><circle cx="879" cy="184" r="3"/><circle cx="916" cy="214" r="3"/><circle cx="963" cy="224" r="3"/></g>
+      <g fill="#72f5e1"><circle cx="860" cy="199" r="3"/><circle cx="902" cy="199" r="3"/><circle cx="939" cy="224" r="3"/><circle cx="985" cy="224" r="3"/></g>
+    </g>
+    <path fill="url(#snow)" d="M-20 369Q359 348 575 310T964 289Q1099 293 1220 251V384H-20Z"/>
+    <path fill="#98c6e8" d="M868 288c-94 26 82 21 5 82h150c-7-60-198-65-125-82Z"/>
+    <use xlink:href="#fir" transform="translate(1084 303) scale(1.43)"/><use xlink:href="#fir" transform="translate(1170 332) scale(1.85)"/>
+    <use xlink:href="#fir" transform="translate(1036 319) scale(.84)"/>
+    <use xlink:href="#fir" transform="translate(662 324) scale(1.15)"/><use xlink:href="#fir" transform="translate(585 342) scale(.74)"/>
+    <path fill="#d7efff" d="M993 370Q1080 328 1210 316v55ZM0 336q200-42 484 14l184 20H0Z"/>
+    <path fill="#70abc9" d="M0 351q132-29 318 19H0Z"/>
+    <g transform="translate(748 278)">
+      <ellipse cx="9" cy="42" rx="69" ry="7" fill="#74aaca"/>
+      <path fill="none" stroke="#533945" stroke-width="5" stroke-linecap="round" d="M-22-6l-37-23m11 7-3-18M26-3l29-21 11-3m-15 6 6-14"/>
+      <circle r="42" fill="url(#snow)"/><circle cy="-56" r="31" fill="url(#snow)"/>
+      <path fill="#18263c" d="M-30-76l-6-31 44-7 8 30Z"/><path stroke="#f5564f" stroke-width="8" d="M-31-85L13-92"/>
+      <path stroke="#18263c" stroke-width="9" stroke-linecap="round" d="M-43-75l68-10"/>
+      <path fill="#e9544e" d="M-29-42q23 10 54 0l6 13-18 4 13 25L9 5-1-24l-32-3Z"/>
+      <path fill="#ff903f" d="M-9-60l-33 10h34Z"/>
+      <g fill="#17304c"><circle cx="-16" cy="-66" r="3.3"/><circle cx="4" cy="-66" r="3.3"/><circle cx="-11" cy="-10" r="4"/><circle cx="-11" cy="8" r="4"/><circle cx="-11" cy="26" r="4"/></g>
+    </g>
+    <g color="#d3f5ff">
+      <use xlink:href="#flake" transform="translate(581 77) scale(.36)"/><use xlink:href="#flake" transform="translate(748 126) scale(.22)"/>
+      <use xlink:href="#flake" transform="translate(1130 48) scale(.28)"/><use xlink:href="#flake" transform="translate(495 192) scale(.20)"/>
+    </g>
+    <g fill="#effaff"><circle cx="659" cy="59" r="3"/><circle cx="703" cy="130" r="2"/><circle cx="626" cy="238" r="3"/><circle cx="1060" cy="66" r="3"/><circle cx="861" cy="47" r="2"/><circle cx="1154" cy="217" r="3"/><circle cx="807" cy="267" r="2.5"/><circle cx="537" cy="147" r="3"/><circle cx="501" cy="63" r="2.3"/><circle cx="569" cy="270" r="2.5"/></g>
+    <g font-family="Segoe UI, Arial, sans-serif">
+      <use xlink:href="#flake" color="#84e5fa" transform="translate(108 126) scale(1.17)"/>
+      <text x="171" y="166" fill="#fff" font-size="118" letter-spacing="-5" font-weight="700">Flake</text>
+      <text x="63" y="221" fill="#dbf2ff" font-size="33" font-weight="500">Снег на рабочем столе</text>
+      <text x="65" y="270" fill="#80e0f6" font-size="21" font-weight="600" letter-spacing="2">WINDOWS x64  ·  3.1.0</text>
+    </g>
+  </g>
+</svg>
