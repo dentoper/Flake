@@ -5,6 +5,8 @@ mod model;
 mod render;
 mod tracker;
 mod tray;
+mod update;
+const UPDATE_NAME: &str = "Flake";
 mod ui;
 
 use engine::Engine;
@@ -198,6 +200,7 @@ struct Screen {
 }
 struct Scene {
     engine: Engine,
+    buddy: engine::bridge::Bridge,
     screens: Vec<Screen>,
     last: Instant,
     last_check: Option<Instant>,
@@ -234,6 +237,7 @@ impl Scene {
         }
         Some(Self {
             engine: Engine::new(monitors),
+            buddy: Default::default(),
             screens,
             last: Instant::now(),
             last_check: None,
@@ -269,6 +273,7 @@ impl Scene {
                 self.engine.mouse_move(p.x as f32, p.y as f32, s);
             }
         }
+        self.redraw |= self.buddy.tick(&mut self.engine, s);
         if !self.redraw && !self.engine.active(s) {
             return;
         }
@@ -480,7 +485,7 @@ unsafe fn run() {
     HOST.set(h);
     UI.set(ui::create());
     ICON.set(tray::icon());
-    if h.is_null() || UI.get().is_null() || SetTimer(h, 1, 30, None) == 0 {
+    if h.is_null() || UI.get().is_null() {
         warn("Не удалось создать окно Flake.");
         return;
     }
@@ -497,12 +502,43 @@ unsafe fn run() {
         ui::show(UI.get())
     }
     let mut msg: MSG = zeroed();
-    while GetMessageW(&mut msg, null_mut(), 0, 0) > 0 {
-        TranslateMessage(&msg);
-        DispatchMessageW(&msg);
+    SetPropW(h, wide("Buddy.Bridge.1").as_ptr(), 1usize as HANDLE);
+    let epoch = Instant::now();
+    let mut frame = 0u64;
+    'app: loop {
+        for _ in 0..128 {
+            if PeekMessageW(&mut msg, null_mut(), 0, 0, PM_REMOVE) == 0 {
+                break;
+            }
+            if msg.message == WM_QUIT {
+                break 'app;
+            }
+            if update::dialog(&mut msg) {
+                continue;
+            }
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        update::tick(false);
+        let now = epoch.elapsed().as_nanos() as u64;
+        let due = frame * 1_000_000_000 / 24;
+        if now < due {
+            MsgWaitForMultipleObjectsEx(
+                0,
+                std::ptr::null(),
+                (due - now).div_ceil(1_000_000) as _,
+                QS_ALLINPUT,
+                MWMO_INPUTAVAILABLE,
+            );
+            continue;
+        }
+        let s = settings();
+        scene(|a| a.tick(&s));
+        frame = (frame + 1)
+            .max(((epoch.elapsed().as_nanos() + 12_000_000) * 24 / 1_000_000_000) as u64 + 1);
     }
     flush();
-    KillTimer(h, 1);
+    RemovePropW(h, wide("Buddy.Bridge.1").as_ptr());
     KillTimer(h, 2);
     for i in 1..=4 {
         UnregisterHotKey(h, i);
@@ -515,5 +551,59 @@ unsafe fn run() {
     CloseHandle(mutex);
 }
 fn main() {
-    unsafe { run() }
+    unsafe {
+        if std::env::args_os().any(|a| a == "--buddy-test") {
+            test_scene()
+        } else {
+            run()
+        }
+    }
+}
+
+// An isolated, click-through scene for the integration benchmark. No UI, preferences or hotkeys.
+unsafe fn test_scene() {
+    SetProcessDpiAwarenessContext(DPI_AWARENESS_CONTEXT_PER_MONITOR_AWARE_V2);
+    let name = wide(OVERLAY);
+    let class = WNDCLASSW {
+        lpfnWndProc: Some(DefWindowProcW),
+        lpszClassName: name.as_ptr(),
+        hInstance: GetModuleHandleW(null()),
+        ..zeroed()
+    };
+    if RegisterClassW(&class) == 0 {
+        return;
+    }
+    let Some(mut scene) = Scene::new() else {
+        return;
+    };
+    let prefs = Settings::default();
+    for row in &mut scene.engine.bottom {
+        row.fill(21.);
+    }
+    let start = Instant::now();
+    let mut frame = 0u64;
+    let mut msg: MSG = zeroed();
+    while start.elapsed() < Duration::from_secs(60) {
+        while PeekMessageW(&mut msg, null_mut(), 0, 0, PM_REMOVE) != 0 {
+            if msg.message == WM_QUIT {
+                return;
+            }
+            TranslateMessage(&msg);
+            DispatchMessageW(&msg);
+        }
+        let elapsed = start.elapsed().as_nanos() as u64;
+        let due = frame * 1_000_000_000 / 24;
+        if elapsed < due {
+            MsgWaitForMultipleObjectsEx(
+                0,
+                null(),
+                (due - elapsed).div_ceil(1_000_000) as _,
+                QS_ALLINPUT,
+                MWMO_INPUTAVAILABLE,
+            );
+            continue;
+        }
+        frame = frame.max(elapsed * 24 / 1_000_000_000) + 1;
+        scene.tick(&prefs);
+    }
 }

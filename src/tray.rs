@@ -37,9 +37,9 @@ pub unsafe fn notify(cmd: u32) {
     n.uFlags = NIF_ICON | NIF_TIP | NIF_MESSAGE;
     n.uCallbackMessage = EVENT;
     let tip = wide(if settings().paused {
-        "Flake 3.1 · Пауза — нажмите для запуска"
+        "Flake 3.3 · Пауза — нажмите для запуска"
     } else {
-        "Flake 3.1 · Снег идёт — нажмите для паузы"
+        "Flake 3.3 · Снег идёт — нажмите для паузы"
     });
     n.szTip[..tip.len()].copy_from_slice(&tip);
     Shell_NotifyIconW(cmd, &n);
@@ -106,6 +106,7 @@ pub unsafe fn menu() {
     item(h, 1014, "Гирлянды", s.garland != 0);
     item(h, 1015, "Автозапуск", s.autostart);
     AppendMenuW(h, MF_SEPARATOR, 0, null());
+    item(h, 1016, "Проверить обновления…", false);
     item(h, 1099, "Выход", false);
     let mut p: POINT = zeroed();
     GetCursorPos(&mut p);
@@ -134,6 +135,7 @@ pub fn command(id: usize) {
         1011..=1013 => s.wallpaper = id as i32 - 1011,
         1014 => s.garland = if s.garland == 0 { 2 } else { 0 },
         1015 => s.autostart = !s.autostart,
+        1016 => return update::manual(),
         1099 => return action(4),
         _ => return,
     }

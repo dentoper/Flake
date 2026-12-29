@@ -1,3 +1,5 @@
+#[path = "bridge.rs"]
+pub mod bridge;
 use crate::model::*;
 use std::f32::consts::TAU;
 
@@ -132,6 +134,7 @@ pub struct Engine {
     pub particles: Vec<Particle>,
     pub balls: Vec<Ball>,
     pub rolling: Option<Ball>,
+    pub buddy_roll: Option<Ball>,
     pub snowmen: Vec<Snowman>,
     pub smoke: Vec<Smoke>,
     pub time: f32,
@@ -258,6 +261,7 @@ impl Engine {
             particles: vec![],
             balls: vec![],
             rolling: None,
+            buddy_roll: None,
             snowmen: vec![],
             smoke: vec![],
             time: 0.,
@@ -710,6 +714,7 @@ impl Engine {
             b.fill(0.)
         }
         self.balls.clear();
+        self.buddy_roll = None;
         self.rolling = None;
         self.snowmen.clear();
         self.particles.clear();

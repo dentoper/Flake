@@ -200,7 +200,12 @@ impl Surface {
             for sm in &e.snowmen {
                 c.snowman(sm, ox, oy);
             }
-            for b in e.balls.iter().chain(e.rolling.iter()) {
+            for b in e
+                .balls
+                .iter()
+                .chain(e.rolling.iter())
+                .chain(e.buddy_roll.iter())
+            {
                 c.ball(b.x - ox, b.y - oy, b.radius, b.shape);
             }
             if let Some(p) = e.plows.get(index).filter(|p| p.active) {

@@ -287,7 +287,7 @@ impl Canvas<'_> {
         self.sky();
         self.label(16, 16, 42, 49, "❄", 4, ICE, true);
         self.label(64, 16, 86, 49, "Flake", 4, TEXT, false);
-        self.label(143, 20, 45, 46, "3.1", 0, DIM, false);
+        self.label(143, 20, 45, 46, "3.3", 0, DIM, false);
         for (i, t) in TABS.iter().enumerate() {
             let y = 87 + 43 * i as i32;
             if i == page {
@@ -811,7 +811,7 @@ pub fn create() -> HWND {
         let hwnd = CreateWindowExW(
             0,
             class.as_ptr(),
-            wide("Flake 3.1  ·  Настройки").as_ptr(),
+            wide("Flake 3.3  ·  Настройки").as_ptr(),
             style,
             work.left + (aw - w) / 2,
             work.top + (ah - h) / 2,
@@ -844,3 +844,4 @@ pub fn show(hwnd: HWND) {
         InvalidateRect(hwnd, null_mut(), 0);
     }
 }
+
